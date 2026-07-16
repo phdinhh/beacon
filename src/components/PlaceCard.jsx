@@ -37,7 +37,7 @@ const PlaceCard = ({place}) => {
         </Text>
         <Wrap gap="2">
             {place.tags.map((tag) => (
-                <Badge variant="outline">
+                <Badge key={tag} variant="outline">
                     {tag}
                 </Badge>
             ))}

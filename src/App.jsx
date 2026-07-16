@@ -14,7 +14,7 @@ function App() {
   return (
     <>
       {places.map((place) => (
-        <PlaceCard place={place}></PlaceCard>
+        <PlaceCard key={place.id} place={place}></PlaceCard>
       ))}
     </>
   );
