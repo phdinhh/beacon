@@ -1,4 +1,19 @@
 /**
+ * Converts a time string into minutes since midnight.
+ *
+ * @param {string} time - Time in "HH:MM" format.
+ * @returns {number} The total number of minutes since midnight.
+ */
+function timeToMinutes(time) {
+    const parts = time.split(":");
+
+    const hours = Number(parts[0]);
+    const minutes = Number(parts[1]);
+
+    return hours * 60 + minutes;
+}
+
+/**
  * 
  * Gets the current open/closed status of a place.
  * 
@@ -29,14 +44,9 @@ export function openStatus(place) {
     // Get current time as minutes since midnight
     const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-    // TODO: refractor & turn into function
     // Get open time as minutes since midnight
-    const openParts = hours.open.split(":");
-    const openMinutes = Number(openParts[0]) * 60 + Number(openParts[1]);
-
-    // Get closing time as minutes since midnight
-    const closeParts = hours.close.split(":");
-    const closeMinutes = Number(closeParts[0]) * 60 + Number(closeParts[1]);
+    const openMinutes = timeToMinutes(hours.open);
+    const closeMinutes = timeToMinutes(hours.close);
 
     let isOpen = (currentMinutes >= openMinutes) && (currentMinutes < closeMinutes);
 
