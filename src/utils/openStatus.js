@@ -69,7 +69,7 @@ export function openStatus(place) {
     const currentTime = getCurrentTime();
 
     // Get today's day name (eg. "thursday")
-    const todayIndex = days.indexOf(now.day);
+    const todayIndex = days.indexOf(currentTime.day);
     const today = currentTime.day;
 
     const hours = place.hours[today];
