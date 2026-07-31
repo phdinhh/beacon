@@ -13,7 +13,7 @@ const NavBar = () => {
     <Flex 
       position="sticky" 
       top="0" 
-      h="12" 
+      h="14" 
       bg="rgba(20, 30, 80, 0.75)"
       backdropFilter="blur(8px)"
       borderBottom="1px solid"
