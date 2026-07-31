@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { places } from './data/places.js';
+import NavBar from './components/NavBar.jsx'
 import PlaceCard from './components/PlaceCard.jsx';
 import { Wrap } from "@chakra-ui/react";
 import './App.css';
@@ -13,11 +14,14 @@ import './App.css';
  */
 function App() {
   return (
-    <Wrap gap="4">
-      {places.map((place) => (
-        <PlaceCard key={place.id} place={place}></PlaceCard>
-      ))}
-    </Wrap>
+    <>
+      <NavBar></NavBar>
+      <Wrap gap="4">
+        {places.map((place) => (
+          <PlaceCard key={place.id} place={place}></PlaceCard>
+        ))}
+      </Wrap>
+    </>
   );
 }
 
