@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { places } from './data/places.js';
+import TagFilter from './components/TagFilter.jsx';
 import NavBar from './components/NavBar.jsx'
 import PlaceCard from './components/PlaceCard.jsx';
 import { Wrap } from "@chakra-ui/react";
 import './App.css';
+
+// Gets all the tags and flattens them into an array and remove duplicates
+const allTags = places.flatMap((place) => (place.tags));
+const tags = [...new Set(allTags)];
 
 /**
  * Main application component.
@@ -13,11 +18,23 @@ import './App.css';
  * @returns {React.ReactElement} The application UI.
  */
 function App() {
+  const [currTags, setCurrTags] = useState([]);
+
+  // Determine which places to display.
+  // If no tags are selected, show every place.
+  // Otherwise, keep only the places that contain every selected tag
+  const placesToShow = 
+    currTags.length === 0 
+      ? places 
+      : places.filter((place) => 
+        currTags.every(tag => place.tags.includes(tag)));
+
   return (
     <>
       <NavBar></NavBar>
+      <TagFilter tags={tags}></TagFilter>
       <Wrap gap="4">
-        {places.map((place) => (
+        {placesToShow.map((place) => (
           <PlaceCard key={place.id} place={place}></PlaceCard>
         ))}
       </Wrap>
