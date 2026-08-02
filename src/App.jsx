@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { places } from './data/places.js';
 import TagFilter from './components/TagFilter.jsx';
 import NavBar from './components/NavBar.jsx'
@@ -19,6 +19,17 @@ const tags = [...new Set(allTags)];
  */
 function App() {
   const [currTags, setCurrTags] = useState([]);
+  // Used to trigger rerenders so time-based data (open status) stays current
+  const [currTime, setCurrTime] = useState(new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrTime(new Date());
+    }, 60000);
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
 
   // Determine which places to display.
   // If no tags are selected, show every place.
