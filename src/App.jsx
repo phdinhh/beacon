@@ -32,7 +32,9 @@ function App() {
   return (
     <>
       <NavBar></NavBar>
-      <TagFilter tags={tags}></TagFilter>
+      <TagFilter tags={tags} 
+        currTags={currTags} 
+        setCurrTags={setCurrTags}></TagFilter>
       <Wrap gap="4">
         {placesToShow.map((place) => (
           <PlaceCard key={place.id} place={place}></PlaceCard>

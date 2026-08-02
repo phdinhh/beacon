@@ -19,7 +19,7 @@ import { openStatus } from '../utils/openStatus.js'
 const PlaceCard = ({place}) => {
     const status = openStatus(place);
   return (
-    <Card.Root borderColor="ghostwhite" maxW="xs" overflow="hidden">
+    <Card.Root borderColor="rgba(255,255,255,0.2)" maxW="xs" overflow="hidden">
       <Image
         src= {place.image}
         alt= {place.name ?? "Location image"}
