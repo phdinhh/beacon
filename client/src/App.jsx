@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import TagFilter from './components/TagFilter.jsx';
 import NavBar from './components/NavBar.jsx'
 import PlaceCard from './components/PlaceCard.jsx';
-import { Wrap } from "@chakra-ui/react";
+import { Wrap, Text } from "@chakra-ui/react";
 import './App.css';
 
 /**
@@ -13,6 +13,8 @@ import './App.css';
  * @returns {React.ReactElement} The application UI.
  */
 function App() {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [placesData, setPlacesData] = useState([]);
   const [currTags, setCurrTags] = useState([]);
   // Used to trigger rerenders so time-based data (open status) stays current
@@ -29,8 +31,10 @@ function App() {
         
         const data = await response.json();
         setPlacesData(data);
+        setLoading(false);
       } catch (error) {
-        console.error(error);
+        setError(error.message);
+        setLoading(false);
       }
     };
 
@@ -50,6 +54,28 @@ function App() {
       clearInterval(interval);
     };
   }, []);
+
+  if (loading) {
+    return (
+    <>
+      <NavBar></NavBar>
+      <TagFilter tags={tags} 
+        currTags={currTags} 
+        setCurrTags={setCurrTags}></TagFilter>
+      <Text>Loading...</Text>
+    </>
+  )};
+
+  if (error) {
+    return (
+    <>
+      <NavBar></NavBar>
+      <TagFilter tags={tags} 
+        currTags={currTags} 
+        setCurrTags={setCurrTags}></TagFilter>
+      <Text>{error}</Text>
+    </>
+  )};
 
   // Determine which places to display.
   // If no tags are selected, show every place.
