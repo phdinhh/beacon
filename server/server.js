@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { places } from "./data/places.js";
+import placesRouter from "./routes/places.js";
 
 const app = express();
 
@@ -8,9 +8,10 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors());
+app.use("/api/places", placesRouter);
 
-app.get("/api/places", (req, res) => {
-    res.json(places);
+app.get("/", (req, res) => {
+    res.send("Server is running");
 });
 
 app.listen(PORT, () => {
