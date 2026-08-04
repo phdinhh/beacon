@@ -11,5 +11,5 @@ app.get("/api/places", (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log("Server running on port 5000");
+    console.log("Server running on port ${PORT}");
 })
