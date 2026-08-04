@@ -2,6 +2,8 @@ import express from "express";
 import { places } from "../client/src/data/places.js";
 
 const app = express();
+
+// Use environment port in production, fallback to 5000 locally
 const PORT = process.env.PORT || 5000;
 
 app.get("/api/places", (req, res) => {
