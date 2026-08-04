@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { places } from "../client/src/data/places.js";
+import { places } from "./data/places.js";
 
 const app = express();
 
