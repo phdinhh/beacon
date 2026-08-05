@@ -1,3 +1,4 @@
+import "./db/index.js";
 import express from "express";
 import cors from "cors";
 import placesRouter from "./routes/places.js";
