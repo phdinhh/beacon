@@ -1,83 +1,161 @@
 # beacon
 
-beacon is a campus location finder built with React that helps students discover useful places around campus. Users can browse locations, filter them by tags, and view whether a location is currently open.
+beacon is a full-stack campus location discovery platform that helps students find useful places around campus. Users can browse locations, filter by tags, and view current operating status based on location hours.
 
-The project focuses on making it easier to find campus spaces based on student needs, such as studying, printing, dining, and accessing essential services.
+The project focuses on making campus resources easier to discover by organizing places around student needs such as studying, printing, dining, and essential services.
 
 ## Features
 
-- Browse campus locations through reusable location cards
-- Filter locations using tags
-- Select multiple tags to narrow down results
+- Browse campus locations through reusable React components
+- Filter locations using multiple tags
 - Display location categories through badges
-- Show current open or closed status
-- Automatically update time-based information
-- Responsive interface built with Chakra UI
+- View current open or closed status based on operating hours
+- Automatically update time-based availability information
+- Fetch location data from a backend API
+- Store and manage location data with PostgreSQL
 
 ## Tech Stack
 
+### Frontend
 - React
 - JavaScript
-- Chakra UI
 - Vite
+- Chakra UI
 - CSS
+
+### Backend
+- Node.js
+- Express.js
+- REST API
+
+### Database
+- PostgreSQL
+- JSONB for flexible operating hour storage
 
 ## Project Structure
 
 ```text
-src/
-├── components/
-│   ├── NavBar.jsx
-│   ├── PlaceCard.jsx
-│   └── TagFilter.jsx
+beacon/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── NavBar.jsx
+│   │   │   ├── PlaceCard.jsx
+│   │   │   └── TagFilter.jsx
+│   │   │
+│   │   ├── utils/
+│   │   │   └── openStatus.js
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   └── package.json
 │
-├── data/
-│   └── places.js
+├── server/
+│   ├── db/
+│   │   └── index.js
+│   │
+│   ├── routes/
+│   │   └── places.js
+│   │
+│   ├── sql/
+│   │   ├── schema.sql
+│   │   └── seed.sql
+│   │
+│   ├── server.js
+│   └── package.json
 │
-├── utils/
-│   └── openStatus.js
-│
-├── App.jsx
-└── main.jsx
+└── README.md
 ```
 
 ## How It Works
 
-### Tag Filtering
+### Frontend
 
-beacon collects all available location tags from the dataset and removes duplicates to create the filter options.
+The React frontend retrieves location data from the backend API and renders each location using reusable components.
 
-When a user selects a tag, the selected filters are stored in React state. The application then filters available locations and only displays places that match the selected criteria.
+Users can select multiple tags, which are stored in React state and used to filter available locations dynamically.
 
-### Open Status Updates
+### Backend API
 
-Each location contains weekly operating hours. The application calculates whether a location is currently open based on the current date and time.
+The Express backend provides REST API endpoints for accessing location data.
 
-A timer updates the application every minute so time-sensitive information stays current.
+Example:
+
+```text
+GET /api/places
+```
+
+The backend separates application logic from database access by using Express routes and a PostgreSQL connection layer.
+
+### Database
+
+Location information is stored in PostgreSQL with fields for:
+
+- Name
+- Image
+- Tags
+- Weekly operating hours
+
+Operating hours are stored as JSONB to preserve the nested structure needed for time-based availability calculations.
 
 ## Running Locally
 
-Clone the repository:
+### Clone the repository
 
 ```bash
 git clone <repository-url>
 ```
 
-Navigate into the project directory:
+### Install frontend dependencies
 
 ```bash
-cd beacon
-```
-
-Install dependencies:
-
-```bash
+cd client
 npm install
 ```
 
-Start the development server:
+### Install backend dependencies
 
 ```bash
+cd ../server
+npm install
+```
+
+### Configure environment variables
+
+Create a `.env` file inside the server directory:
+
+```env
+DB_USER=
+DB_PASSWORD=
+DB_HOST=
+DB_PORT=
+DB_NAME=
+```
+
+### Initialize the database
+
+Run the SQL files in order:
+
+```text
+sql/schema.sql
+sql/seed.sql
+```
+
+This creates the database table and inserts sample location data.
+
+### Start the backend
+
+```bash
+npm run dev
+```
+
+### Start the frontend
+
+In another terminal:
+
+```bash
+cd client
 npm run dev
 ```
 
@@ -85,15 +163,15 @@ npm run dev
 
 Potential improvements include:
 
-- Connecting locations to a live campus database
 - Adding search functionality
-- Adding map integration
 - Creating detailed location pages
-- Allowing users to submit new locations
-- Adding personalized recommendations
+- Adding map integration
+- Allowing users to submit and manage locations
+- Adding authentication and user personalization
+- Deploying the application with a hosted database
 
 ## Motivation
 
 Students often need to quickly find spaces that fit specific needs, whether that means a quiet study area, a place to print documents, or a location that is currently open.
 
-beacon aims to provide a simple and centralized way to discover useful campus locations.
+beacon aims to provide a centralized way to discover campus resources while demonstrating a scalable full-stack application architecture.
