@@ -4,6 +4,7 @@ import NavBar from './components/NavBar.jsx'
 import PlaceCard from './components/PlaceCard.jsx';
 import AskBeacon from './components/AskBeacon.jsx';
 import { Container, HStack, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
+import { getTagsByPopularity } from './utils/tagCategories.js';
 import './App.css';
 
 /**
@@ -18,6 +19,8 @@ function App() {
   const [error, setError] = useState(null);
   const [placesData, setPlacesData] = useState([]);
   const [currTags, setCurrTags] = useState([]);
+  // The selected category object, or null for all places
+  const [currCategory, setCurrCategory] = useState(null);
   // Used to trigger rerenders so time-based data (open status) stays current
   const [currTime, setCurrTime] = useState(new Date());
 
@@ -42,9 +45,14 @@ function App() {
     getPlaces();
   }, []);
 
-  // Gets all the tags and flattens them into an array and remove duplicates
-  const allTags = placesData.flatMap((place) => (place.tags));
-  const tags = [...new Set(allTags)];
+  // A place belongs to a category if it has at least one of the category's tags
+  const categoryPlaces = currCategory
+    ? placesData.filter((place) => place.tags.some((tag) => currCategory.tags.includes(tag)))
+    : placesData;
+
+  // Offer only the category's own tags, or every tag when no category is selected
+  const tags = getTagsByPopularity(categoryPlaces)
+    .filter((tag) => !currCategory || currCategory.tags.includes(tag));
 
   // Update time every minute
   useEffect(() => {
@@ -57,12 +65,12 @@ function App() {
   }, []);
 
   // Determine which places to display.
-  // If no tags are selected, show every place.
+  // If no tags are selected, show every place in the category.
   // Otherwise, keep only the places that contain every selected tag
   const placesToShow = 
     currTags.length === 0 
-      ? placesData 
-      : placesData.filter((place) => 
+      ? categoryPlaces 
+      : categoryPlaces.filter((place) => 
         currTags.every(tag => place.tags.includes(tag)));
 
   let content;
@@ -96,7 +104,9 @@ function App() {
         <AskBeacon></AskBeacon>
         <TagFilter tags={tags} 
           currTags={currTags} 
-          setCurrTags={setCurrTags}></TagFilter>
+          setCurrTags={setCurrTags}
+          currCategory={currCategory}
+          setCurrCategory={setCurrCategory}></TagFilter>
         {content}
       </Container>
     </>

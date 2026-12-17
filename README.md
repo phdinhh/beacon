@@ -7,7 +7,7 @@ The project focuses on making campus resources easier to discover by organizing 
 ## Features
 
 - Browse campus locations through reusable React components
-- Filter locations using multiple tags
+- Filter locations by category and multiple tags
 - Display location categories through badges
 - View current open or closed status based on operating hours
 - Automatically update time-based availability information
@@ -45,6 +45,9 @@ beacon/
 │   │   │   ├── NavBar.jsx
 │   │   │   ├── PlaceCard.jsx
 │   │   │   └── TagFilter.jsx
+│   │   │
+│   │   ├── utils/
+│   │   │   └── tagCategories.js
 │   │   │
 │   │   ├── App.jsx
 │   │   ├── main.jsx
