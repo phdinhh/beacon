@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import TagFilter from './components/TagFilter.jsx';
 import NavBar from './components/NavBar.jsx'
 import PlaceCard from './components/PlaceCard.jsx';
+import AskBeacon from './components/AskBeacon.jsx';
 import { Wrap, Text } from "@chakra-ui/react";
 import './App.css';
 
@@ -59,6 +60,7 @@ function App() {
     return (
     <>
       <NavBar></NavBar>
+      <AskBeacon></AskBeacon>
       <TagFilter tags={tags} 
         currTags={currTags} 
         setCurrTags={setCurrTags}></TagFilter>
@@ -70,6 +72,7 @@ function App() {
     return (
     <>
       <NavBar></NavBar>
+      <AskBeacon></AskBeacon>
       <TagFilter tags={tags} 
         currTags={currTags} 
         setCurrTags={setCurrTags}></TagFilter>
@@ -89,6 +92,7 @@ function App() {
   return (
     <>
       <NavBar></NavBar>
+      <AskBeacon></AskBeacon>
       <TagFilter tags={tags} 
         currTags={currTags} 
         setCurrTags={setCurrTags}></TagFilter>

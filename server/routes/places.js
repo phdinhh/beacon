@@ -1,13 +1,13 @@
 import express from "express";
 import pool from "../db/index.js";
+import { createPlacesService } from "../services/places.js";
 
 const router = express.Router();
+const places = createPlacesService(pool);
 
 router.get("/", async (req, res) => {
     try {
-        const result = await pool.query("SELECT * FROM places");
-
-        res.json(result.rows);
+        res.json(await places.listPlaces());
     } catch (error) {
         console.error(error);
         res.status(500).json({
