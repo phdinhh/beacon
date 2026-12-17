@@ -72,32 +72,38 @@ export function getCurrentTime(date = new Date()) {
  */
 export function getOpenState(place, day, minutes) {
     const hours = place.hours[day];
-    const openMinutes = timeToMinutes(hours.open);
-    const closeMinutes = timeToMinutes(hours.close);
 
-    // Case 1: In 24 hours operation (open continuously from the opening time)
-    if (hours.is24Hours && minutes >= openMinutes) {
-        return { isOpen: true, closesAt: null };
-    }
+    // A day marked { closed: true } has no open or close time
+    if (!hours.closed) {
+        const openMinutes = timeToMinutes(hours.open);
+        const closeMinutes = timeToMinutes(hours.close);
 
-    // Case 2: In normal operating hours
-    const inNormalHours = minutes >= openMinutes && minutes < closeMinutes;
+        // Case 1: In 24 hours operation (open continuously from the opening time)
+        if (hours.is24Hours && minutes >= openMinutes) {
+            return { isOpen: true, closesAt: null };
+        }
 
-    // Case 3: Closing time flows to the next day / is midnight
-    const inOvernightHours = closeMinutes < openMinutes && minutes >= openMinutes;
+        // Case 2: In normal operating hours
+        const inNormalHours = minutes >= openMinutes && minutes < closeMinutes;
 
-    if (inNormalHours || inOvernightHours) {
-        return { isOpen: true, closesAt: hours.close };
+        // Case 3: Closing time flows to the next day / is midnight
+        const inOvernightHours = closeMinutes < openMinutes && minutes >= openMinutes;
+
+        if (inNormalHours || inOvernightHours) {
+            return { isOpen: true, closesAt: hours.close };
+        }
     }
 
     // Case 4: Yesterday's hours flow into today, so yesterday's closing time applies
     const yesterday = DAYS[(DAYS.indexOf(day) - 1 + 7) % 7];
     const pastHours = place.hours[yesterday];
-    const pastOpen = timeToMinutes(pastHours.open);
-    const pastClose = timeToMinutes(pastHours.close);
+    if (!pastHours.closed) {
+        const pastOpen = timeToMinutes(pastHours.open);
+        const pastClose = timeToMinutes(pastHours.close);
 
-    if (pastClose > 0 && pastClose < pastOpen && minutes < pastClose) {
-        return { isOpen: true, closesAt: pastHours.close };
+        if (pastClose > 0 && pastClose < pastOpen && minutes < pastClose) {
+            return { isOpen: true, closesAt: pastHours.close };
+        }
     }
 
     return { isOpen: false, closesAt: null };
@@ -124,6 +130,8 @@ export function openStatus(place, date = new Date()) {
         text = `🟢 Open | Closes at 00:00 Midnight`;
     } else if (isOpen) {
         text = `🟢 Open | Closes at ${closesAt}`;
+    } else if (place.hours[day].closed) {
+        text = `🔴 Closed today`;
     } else {
         text = `🔴 Closed | Opens at ${place.hours[day].open}`;
     }

@@ -3,7 +3,7 @@ import TagFilter from './components/TagFilter.jsx';
 import NavBar from './components/NavBar.jsx'
 import PlaceCard from './components/PlaceCard.jsx';
 import AskBeacon from './components/AskBeacon.jsx';
-import { Wrap, Text } from "@chakra-ui/react";
+import { Container, HStack, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
 import './App.css';
 
 /**
@@ -56,30 +56,6 @@ function App() {
     };
   }, []);
 
-  if (loading) {
-    return (
-    <>
-      <NavBar></NavBar>
-      <AskBeacon></AskBeacon>
-      <TagFilter tags={tags} 
-        currTags={currTags} 
-        setCurrTags={setCurrTags}></TagFilter>
-      <Text>Loading...</Text>
-    </>
-  )};
-
-  if (error) {
-    return (
-    <>
-      <NavBar></NavBar>
-      <AskBeacon></AskBeacon>
-      <TagFilter tags={tags} 
-        currTags={currTags} 
-        setCurrTags={setCurrTags}></TagFilter>
-      <Text>{error}</Text>
-    </>
-  )};
-
   // Determine which places to display.
   // If no tags are selected, show every place.
   // Otherwise, keep only the places that contain every selected tag
@@ -89,20 +65,40 @@ function App() {
       : placesData.filter((place) => 
         currTags.every(tag => place.tags.includes(tag)));
 
-  return (
-    <>
-      <NavBar></NavBar>
-      <AskBeacon></AskBeacon>
-      <TagFilter tags={tags} 
-        currTags={currTags} 
-        setCurrTags={setCurrTags}></TagFilter>
-      <Wrap gap="4">
+  let content;
+  if (loading) {
+    content = (
+      <HStack justify="center" py="16" color="fg.muted">
+        <Spinner size="sm" />
+        <Text>Loading...</Text>
+      </HStack>
+    );
+  } else if (error) {
+    content = <Text py="16" textAlign="center" color="fg.error">{error}</Text>;
+  } else if (placesToShow.length === 0) {
+    content = <Text py="16" textAlign="center" color="fg.muted">No places match those tags.</Text>;
+  } else {
+    content = (
+      <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} gap="6">
         {placesToShow.map((place) => (
           <PlaceCard 
             key={place.id} 
             place={place}></PlaceCard>
         ))}
-      </Wrap>
+      </SimpleGrid>
+    );
+  }
+
+  return (
+    <>
+      <NavBar></NavBar>
+      <Container maxW="5xl" pb="12">
+        <AskBeacon></AskBeacon>
+        <TagFilter tags={tags} 
+          currTags={currTags} 
+          setCurrTags={setCurrTags}></TagFilter>
+        {content}
+      </Container>
     </>
   );
 }

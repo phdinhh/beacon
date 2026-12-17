@@ -33,3 +33,14 @@ test("after midnight, yesterday's closing time applies", () => {
     const friday130am = new Date("2026-12-18T09:30:00Z");
     assert.equal(openStatus(market, friday130am).text, "🟢 Open | Closes at 02:00");
 });
+
+test("a day marked closed is closed, except for the night before's hours", () => {
+    const hours = { ...market.hours, friday: { closed: true } };
+    const place = { ...market, hours };
+    assert.deepEqual(getOpenState(place, "friday", 60), { isOpen: true, closesAt: "02:00" });
+    assert.equal(getOpenState(place, "friday", 720).isOpen, false);
+    assert.equal(getOpenState(place, "saturday", 60).isOpen, false);
+
+    const fridayNoon = new Date("2026-12-18T20:00:00Z");
+    assert.equal(openStatus(place, fridayNoon).text, "🔴 Closed today");
+});

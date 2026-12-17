@@ -21,7 +21,7 @@ const NavBar = () => {
       align="center" 
       justify="center"
       zIndex="10"
-      mb="3"
+      mb="6"
     >
       <Text 
         fontSize="xl" 

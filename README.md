@@ -47,7 +47,8 @@ beacon/
 │   │   │   └── TagFilter.jsx
 │   │   │
 │   │   ├── App.jsx
-│   │   └── main.jsx
+│   │   ├── main.jsx
+│   │   └── theme.js
 │   │
 │   └── package.json
 │
@@ -175,7 +176,7 @@ sql/schema.sql
 sql/seed.sql
 ```
 
-This creates the database table and inserts sample location data.
+This creates the database table and adds UC San Diego places with regular Fall 2026 quarter hours. Run `seed.sql` again at any time to update them. It matches places by name and leaves any others alone.
 
 ### Start the backend
 

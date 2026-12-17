@@ -25,12 +25,18 @@ const TagFilter = ({ tags, currTags, setCurrTags }) => {
   
   return (
     <Wrap 
-      // border="1px solid rgba(255,255,255,0.2)"
       gap="2" 
-      p="2" 
-      mb="3">
+      mb="6"
+      // One swipeable row on phones, so the tags don't push the places off screen
+      flexWrap={{ base: "nowrap", md: "wrap" }}
+      overflowX={{ base: "auto", md: "visible" }}
+      pb={{ base: "2", md: "0" }}>
       {tags.map((tag) => (
         <Button 
+          size="sm"
+          borderRadius="full"
+          colorPalette="brand"
+          aria-pressed={currTags.includes(tag)}
           variant = {currTags.includes(tag) ? "solid" : "outline"}
           key={tag} 
           onClick={() => toggleTag(tag)}>

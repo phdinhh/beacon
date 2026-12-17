@@ -9,7 +9,7 @@
 export function createPlacesService(db) {
     return {
         async listPlaces() {
-            const result = await db.query("SELECT * FROM places");
+            const result = await db.query("SELECT * FROM places ORDER BY id");
             return result.rows;
         },
 

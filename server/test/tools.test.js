@@ -16,9 +16,9 @@ test("search_places needs every tag and ignores case", async () => {
 });
 
 test("an unknown tag returns an error listing the valid ones", async () => {
-    const result = await executeTool("search_places", { tags: ["outlets"] }, context);
+    const result = await executeTool("search_places", { tags: ["parking"] }, context);
     assert.equal(result.ok, false);
-    assert.match(result.data.error, /no data for: outlets/);
+    assert.match(result.data.error, /no data for: parking/);
     assert.match(result.data.error, /printing/);
 });
 
@@ -88,7 +88,7 @@ test("invalid arguments never reach a place query", async () => {
     const places = {
         ...createFakePlaces(), listPlaces: fail, findPlacesByTags: fail, getPlaceById: fail,
     };
-    await executeTool("search_places", { tags: ["outlets"] }, { ...context, places });
+    await executeTool("search_places", { tags: ["parking"] }, { ...context, places });
     await executeTool("find_open_places", { time: "late" }, { ...context, places });
     await executeTool("get_place_details", { id: "1" }, { ...context, places });
 });

@@ -5,7 +5,7 @@ export const places = [
         id: 1,
         name: "Geisel Library (2nd Floor East)",
         image: "https://images.unsplash.com/photo-1624056502261-4b60bb0ab203?q=80&w=1470&auto=format&fit=crop",
-        tags: ["study", "printing", ],
+        tags: ["study", "printing", "outlets"],
         hours: {
             monday: {
                 open: "00:00",

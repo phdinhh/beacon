@@ -18,14 +18,22 @@ const describeOpen = (data) =>
 // so far, so mock answers contain real data from your database.
 const scripts = [
     {
-        // Shows an invalid argument: "outlets" isn't a tag, so the model has to adapt
+        // Shows an invalid argument: "parking" isn't a tag, so the model has to adapt
+        matches: /parking/i,
+        turns: [
+            () => toolRequest("search_places", { tags: ["parking"] }),
+            () => toolRequest("find_open_places", { time: "22:00", tags: ["study"] }),
+            (results) => textReply(
+                `[Mock] Beacon doesn't have information about parking. Study places open at 10pm: ${describeOpen(results[1])}.`
+            ),
+        ],
+    },
+    {
+        // Shows one tool call that filters by time and tag together
         matches: /outlet/i,
         turns: [
-            () => toolRequest("search_places", { tags: ["outlets"] }),
-            () => toolRequest("find_open_places", { time: "22:00" }),
-            (results) => textReply(
-                `[Mock] Beacon doesn't have information about outlets. Open at 10pm: ${describeOpen(results[1])}.`
-            ),
+            () => toolRequest("find_open_places", { time: "22:00", tags: ["outlets"] }),
+            (results) => textReply(`[Mock] Open at 10pm with outlets: ${describeOpen(results[0])}.`),
         ],
     },
     {
@@ -59,7 +67,7 @@ const scripts = [
         turns: [
             () => toolRequest("search_places", { tags: ["study"] }),
             () => textReply(
-                "[Mock] No script matches that question. Try one with: outlets, hours, open, printing, or quota."
+                "[Mock] No script matches that question. Try one with: outlets, parking, hours, open, printing, or quota."
             ),
         ],
     },

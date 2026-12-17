@@ -8,14 +8,21 @@ const ask = (question, model) =>
     askBeacon({ question, model, places: createFakePlaces(), now: THURSDAY_3PM });
 const resultsIn = (request) => request.history.filter((step) => step.type === "function_result");
 
-test("mock mode: the outlets question recovers from an invalid tag", async () => {
+test("mock mode: filters by time and tag in one call", async () => {
     const { answer, toolCalls } = await ask("What's open after 10pm with outlets?", createMockModel());
+    assert.deepEqual(toolCalls, [{ name: "find_open_places", ok: true }]);
+    assert.match(answer, /Geisel Library \(2nd Floor East\)/);
+    assert.doesNotMatch(answer, /Sixth Market/);
+});
+
+test("mock mode: the parking question recovers from an invalid tag", async () => {
+    const { answer, toolCalls } = await ask("What's open late with parking?", createMockModel());
     assert.deepEqual(toolCalls, [
         { name: "search_places", ok: false },
         { name: "find_open_places", ok: true },
     ]);
-    assert.match(answer, /doesn't have information about outlets/);
-    assert.match(answer, /Sixth Market/);
+    assert.match(answer, /doesn't have information about parking/);
+    assert.match(answer, /Geisel Library/);
 });
 
 test("mock mode: one tool's result feeds the next", async () => {

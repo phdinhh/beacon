@@ -19,32 +19,38 @@ import { openStatus } from '../../../shared/openStatus.js'
 const PlaceCard = ({place}) => {
     const status = openStatus(place);
   return (
-    <Card.Root borderColor="rgba(255,255,255,0.2)" maxW="xs" overflow="hidden">
+    <Card.Root
+      overflow="hidden"
+      borderRadius="xl"
+      boxShadow="xs"
+      transition="box-shadow 0.2s, border-color 0.2s"
+      _hover={{ boxShadow: "md", borderColor: "brand.border" }}
+    >
       <Image
         src= {place.image}
         alt= {place.name ?? "Location image"}
+        w="full"
+        aspectRatio={16 / 10}
+        objectFit="cover"
         onError={(e) => {
             e.currentTarget.src = '../assets/fallback.png';
         }}
       />
       <Card.Body gap="2">
         <Card.Title>{place.name}</Card.Title>
-        <Text mb="1" textStyle="sm" fontWeight="normal">
+        <Text mb="2" textStyle="sm" color="fg.muted">
             {status.text}
-        </Text>
-        <Text textStyle="sm" fontWeight="medium">
-            Tags
         </Text>
         <Wrap gap="2">
             {place.tags.map((tag) => (
-                <Badge key={tag} variant="outline">
+                <Badge key={tag} variant="subtle" colorPalette="brand" borderRadius="full" px="2.5">
                     {tag}
                 </Badge>
             ))}
         </Wrap>
       </Card.Body>
       <Card.Footer gap="1">
-        <Button variant="outline">Details</Button>
+        <Button variant="outline" size="sm" w="full">Details</Button>
       </Card.Footer>
     </Card.Root>
   )
