@@ -1,5 +1,5 @@
 import { Button, Card, Image, Text, Badge, Wrap } from "@chakra-ui/react"
-import { openStatus } from '../utils/openStatus.js'
+import { openStatus } from '../../../shared/openStatus.js'
 
 /**
  * 

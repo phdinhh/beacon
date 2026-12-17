@@ -7,4 +7,10 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  server: {
+    // Let the dev server read ../shared, which sits outside the client folder
+    fs: {
+      allow: ['.', '../shared'],
+    },
+  },
 })

@@ -11,6 +11,7 @@ The project focuses on making campus resources easier to discover by organizing 
 - Display location categories through badges
 - View current open or closed status based on operating hours
 - Automatically update time-based availability information
+- Ask questions in plain English with Ask Beacon, answered from Beacon's own data
 - Fetch location data from a backend API
 - Store and manage location data with PostgreSQL
 
@@ -27,6 +28,7 @@ The project focuses on making campus resources easier to discover by organizing 
 - Node.js
 - Express.js
 - REST API
+- Google Gemini API (function calling)
 
 ### Database
 - PostgreSQL
@@ -39,29 +41,43 @@ beacon/
 ├── client/
 │   ├── src/
 │   │   ├── components/
+│   │   │   ├── AskBeacon.jsx
 │   │   │   ├── NavBar.jsx
 │   │   │   ├── PlaceCard.jsx
 │   │   │   └── TagFilter.jsx
-│   │   │
-│   │   ├── utils/
-│   │   │   └── openStatus.js
 │   │   │
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   │
 │   └── package.json
 │
+├── shared/
+│   └── openStatus.js
+│
 ├── server/
+│   ├── ask/
+│   │   ├── loop.js
+│   │   ├── tools.js
+│   │   ├── createModel.js
+│   │   ├── geminiModel.js
+│   │   ├── mockModel.js
+│   │   └── modelError.js
+│   │
 │   ├── db/
 │   │   └── index.js
 │   │
 │   ├── routes/
+│   │   ├── ask.js
+│   │   └── places.js
+│   │
+│   ├── services/
 │   │   └── places.js
 │   │
 │   ├── sql/
 │   │   ├── schema.sql
 │   │   └── seed.sql
 │   │
+│   ├── test/
 │   ├── server.js
 │   └── package.json
 │
@@ -84,9 +100,18 @@ Example:
 
 ```text
 GET /api/places
+POST /api/ask
 ```
 
 The backend separates application logic from database access by using Express routes and a PostgreSQL connection layer.
+
+### Ask Beacon
+
+`POST /api/ask` takes `{ "question": "..." }` and returns `{ "answer": "..." }`.
+
+The server sends the question to Gemini along with three read-only tools: search by tag, find open places, and get a place's details. Gemini requests a tool, the server checks the arguments and runs the query, and the result goes back to Gemini until it can answer. The loop is in `server/ask/loop.js`.
+
+Each question allows up to 5 tool calls, and each IP address can ask 5 questions per minute.
 
 ### Database
 
@@ -106,6 +131,8 @@ Operating hours are stored as JSONB to preserve the nested structure needed for 
 ```bash
 git clone <repository-url>
 ```
+
+Node.js 22 or newer is required.
 
 ### Install frontend dependencies
 
@@ -131,7 +158,13 @@ DB_PASSWORD=
 DB_HOST=
 DB_PORT=
 DB_NAME=
+
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
+ASK_MODE=mock
 ```
+
+`ASK_MODE=mock` uses scripted replies instead of Gemini, so it needs no API key or quota. Remove that line to use Gemini.
 
 ### Initialize the database
 
@@ -158,6 +191,15 @@ In another terminal:
 cd client
 npm run dev
 ```
+
+### Run the tests
+
+```bash
+cd server
+npm test
+```
+
+The tests need no database, API key, or network access.
 
 ## Future Improvements
 
